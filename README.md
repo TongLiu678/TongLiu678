@@ -29,8 +29,10 @@ Email: `lt20@tsinghua.org.cn`
 
 ## Featured Public Repositories
 
-- **[`TongLiu678/review-gate`](https://github.com/TongLiu678/review-gate)** — Executable-witness **SRM × CPS** PR review gate, GitHub review-triplet miner (`105` hydrated triplets across `vllm` / `sglang` / `LMCache`), chronological replay benchmark (`97.1%` escalation recall, $F_{0.5} = 0.705$; live 3-arm ablation `75.0%` recall, `0.0%` clean-control FPR, `-49.8%` latency), MCP stdio server, and composite GitHub Action.
+- **[`TongLiu678/borrow-federated-llm`](https://github.com/TongLiu678/borrow-federated-llm)** — Cross-OS federated LLM serving runtime (PyTorch MPS ↔ Pure Apple MLX Metal over USB-C/LAN): fixed-lease KV borrowing (`10.19×` at 1024 tok), sampling-pushdown pipeline parallelism (`31.8×–55.3×` wire reduction), streaming INT8 PD disaggregation (`1.87×`, `1.1 ms` KV tail wait), and zero-disk 14B OpenAI SSE gateway (`10.30 tok/s`, 0 bytes written to edge disk).
+- **[`TongLiu678/lean-cert-kit`](https://github.com/TongLiu678/lean-cert-kit)** — Zero-dependency Lean 4 certificate kernel, axiom hygiene gate, CLI auditor, and GitHub Action.
 - **[`TongLiu678/LeanPolar-release`](https://github.com/TongLiu678/LeanPolar-release)** — Lean 4 / Mathlib formalization of classical polarization optics and proof-carrying interval certificates.
+- **[`TongLiu678/local-agent-dispatch`](https://github.com/TongLiu678/local-agent-dispatch)** — Evidence-gated control plane for skill composition and agent work across heterogeneous hosts.
 
 ---
 
