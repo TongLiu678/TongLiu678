@@ -29,6 +29,7 @@ Email: `lt20@tsinghua.org.cn`
 
 ## Featured Public Repositories
 
+- **[`TongLiu678/review-gate`](https://github.com/TongLiu678/review-gate)** — Executable-witness **SRM × CPS** PR gate, isolated `python3 -I` differential Auto-Witness sandbox (with depth-2 AST-pruned intra-repo dependency bundling), and **Per-Maintainer Reviewer Twin** (`mine-maintainer` / `twin-check` + 6-tool MCP Server & GitHub Action). Cuts offline clean-control FPR by `29.1 pp` (`70.8% -> 41.7%`, $F_{0.5}=0.792$), doubles Colab A100 `Qwen2.5-Coder-14B` `bfloat16` review $F_{0.5}$ (`0.3571 -> 0.7237`, `0.0%` blocking FPR under Twin), and drops Phase 8 Twin holdout FPR to `10.0%` (`90.0%` review load saved).
 - **[`TongLiu678/borrow-federated-llm`](https://github.com/TongLiu678/borrow-federated-llm)** — Cross-OS federated LLM serving runtime (PyTorch MPS ↔ Pure Apple MLX Metal over USB-C/LAN): fixed-lease KV borrowing (`10.19×` at 1024 tok), sampling-pushdown pipeline parallelism (`31.8×–55.3×` wire reduction), streaming INT8 PD disaggregation (`1.87×`, `1.1 ms` KV tail wait), and zero-disk 14B OpenAI SSE gateway (`10.30 tok/s`, 0 bytes written to edge disk).
 - **[`TongLiu678/lean-cert-kit`](https://github.com/TongLiu678/lean-cert-kit)** — Zero-dependency Lean 4 certificate kernel, axiom hygiene gate, CLI auditor, and GitHub Action.
 - **[`TongLiu678/LeanPolar-release`](https://github.com/TongLiu678/LeanPolar-release)** — Lean 4 / Mathlib formalization of classical polarization optics and proof-carrying interval certificates.
