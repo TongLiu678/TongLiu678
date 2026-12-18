@@ -9,7 +9,7 @@ Homepage: [`tongliu678.github.io`](https://tongliu678.github.io) · Email: `tong
 
 ### Selected Highlights
 
-- **LLM Inference Systems & KV Offload**: **13 merged upstream PRs across 6 repositories** (`vLLM` ×5 including H200-reproduced preemption KV leakage [`#73405`](https://github.com/vllm-project/vllm/pull/73405), `LMCache` ×2, `NVIDIA NIXL` ×1, `Lean Physlib` ×2, `EwokOS` ×3), **2 `vLLM` design RFCs** ([`#74139`](https://github.com/vllm-project/vllm/issues/74139), [`#74140`](https://github.com/vllm-project/vllm/issues/74140)), **13 confirmed code-review fixes**, and the open-source pure-CPU lifecycle conformance suite [`kv-lifecycle-conformance`](https://github.com/TongLiu678/kv-lifecycle-conformance) ([blog](https://tongliu678.github.io/posts/kv-offload-lifecycle-bugs/)); built cross-node KV borrowing (`10.19×` TTFT over USB-C) and streaming INT8 PD disaggregation (`1.87×` throughput, `1.1 ms` tail wait).
+- **LLM Inference Systems & KV Offload**: **13 merged upstream PRs across 6 repositories** (`vLLM` ×5 including H200-reproduced preemption KV leakage [`#73405`](https://github.com/vllm-project/vllm/pull/73405), `LMCache` ×2, `NVIDIA NIXL` ×1, `Lean Physlib` ×2, `EwokOS` ×3), **2 `vLLM` design RFCs** ([`#74139`](https://github.com/vllm-project/vllm/issues/74139), [`#74140`](https://github.com/vllm-project/vllm/issues/74140)), **15+ confirmed code-review fixes**, and the open-source pure-CPU lifecycle conformance suite [`kv-lifecycle-conformance`](https://github.com/TongLiu678/kv-lifecycle-conformance) ([pure-CPU conformance deep dive](https://tongliu678.github.io/posts/pure-cpu-kv-offload-conformance/) · [5-engine survey](https://tongliu678.github.io/posts/kv-offload-lifecycle-bugs/)); built cross-node KV borrowing (`10.19×` TTFT over USB-C) and streaming INT8 PD disaggregation (`1.87×` throughput, `1.1 ms` tail wait).
 - **Verifiable Agent Sandboxes & Review Gates**: Built an isolated `python3 -I` differential Auto-Witness sandbox & Per-Maintainer Reviewer Twin (`-29.1 pp` offline FPR, lifts 14B review $F_{0.5}$ from `0 → 0.7292`, `10.0%` Twin holdout FPR / `0.89` AUC); typed `OpenEnv` / `Harbor` compiler with Lean 4 certificate replay (`12/12` forged-candidate rejection) and `cps-plane` fast-path gating (`-96.67%` tokens across `3,417` production items).
 - **Hardware & Formal Co-Design**: Formalized polarization & cone theorems in `physlib` ([`#2325`](https://github.com/leanprover-community/physlib/pull/2325), 26 lemmas merged; `mathlib4` [`#47228`](https://github.com/leanprover-community/mathlib4/pull/47228) open), Yosys + Z3 SMT safe envelopes (exhaustive proofs over $2^{140}$ inputs), and open-source GPU driver isolation fixes ([`ewokos.hardwares#41`](https://github.com/MisaZhu/ewokos.hardwares/pull/41) · [`#43`](https://github.com/MisaZhu/ewokos.hardwares/pull/43)).
 
@@ -34,14 +34,22 @@ Homepage: [`tongliu678.github.io`](https://tongliu678.github.io) · Email: `tong
 
 ---
 
+### Featured Writing
+
+- [Testing Async KV-Offload Lifecycles on Pure CPU: Catching Pin Leaks, Double-Frees, and Preemption Races in < 2 Seconds](https://tongliu678.github.io/posts/pure-cpu-kv-offload-conformance/)
+- [Anatomy of a Silent KV-Cache Leak in vLLM Priority Preemption (#73405)](https://tongliu678.github.io/posts/vllm-priority-preemption-kv-leak/)
+- [Five Lifecycle Bug Classes in LLM KV Offloading](https://tongliu678.github.io/posts/kv-offload-lifecycle-bugs/)
+
+---
+
 ### Upstream Design RFCs & Peer Reviews
 
 - **vLLM RFC [`#74139`](https://github.com/vllm-project/vllm/issues/74139)** — *Unified KV Offload Lifecycle Contract & Parameterized Conformance Suite*. Cited in [`#73356`](https://github.com/vllm-project/vllm/pull/73356) and [`#73380`](https://github.com/vllm-project/vllm/pull/73380); Phase 1 pure-CPU conformance harness open at [`#74929`](https://github.com/vllm-project/vllm/pull/74929).
 - **vLLM RFC [`#74140`](https://github.com/vllm-project/vllm/issues/74140)** — *Tree-Aware Prefix Pinning and Fast Abort Drain for Branching Agent/RL Rollouts*.
-- **Upstream Code Reviews (13 confirmed fixes across 4 authors)** — [`vllm#73380`](https://github.com/vllm-project/vllm/pull/73380#issuecomment-7624155399) (7 fixes: double-free on reset, hold double-subtraction, silent transfer-failure drops, exit-signal races), [`vllm#73499`](https://github.com/vllm-project/vllm/pull/73499#issuecomment-7713451994) (2 fixes: cross-version KV reuse on weight update), [`LMCache#7409`](https://github.com/LMCache/LMCache/pull/7409#issuecomment-7654733674) (2 fixes: premature session end & prefetch lock release), [`LMCache#7414`](https://github.com/LMCache/LMCache/pull/7414#issuecomment-7654536470) (2 fixes).
+- **Upstream Code Reviews (15+ confirmed fixes across 7 authors)** — [`vllm#73380`](https://github.com/vllm-project/vllm/pull/73380#issuecomment-7624155399) (7 fixes: double-free on reset, hold double-subtraction, silent transfer-failure drops, exit-signal races), [`vllm#73499`](https://github.com/vllm-project/vllm/pull/73499#issuecomment-7713451994) (2 fixes: cross-version KV reuse on weight update), [`vllm#75456`](https://github.com/vllm-project/vllm/pull/75456) (Hybrid Mamba preemption `block_hashes` / `block_ids` bounds guard + Phase 2 conformance collaboration), [`LMCache#7409`](https://github.com/LMCache/LMCache/pull/7409#issuecomment-7654733674) (2 fixes: premature session end & prefetch lock release), [`LMCache#7414`](https://github.com/LMCache/LMCache/pull/7414#issuecomment-7654536470) (2 fixes), [`LMCache#7495`](https://github.com/LMCache/LMCache/pull/7495) (post-`record_prefetch_result` session-removal TOCTOU fix), and [`physlib#2402`](https://github.com/leanprover-community/physlib/pull/2402) (Constants & Units handbook doc review).
 
 <details>
-<summary>Active Open PRs (vLLM · LMCache · OpenEnv · Physlib · SGLang · Mooncake · Mathlib4)</summary>
+<summary>Active Open PRs (vLLM · LMCache · Dynamo/NIXL · OpenEnv · Physlib · SGLang · Mooncake · Mathlib4)</summary>
 
 | Repository | PR | Summary |
 |---|---|---|
@@ -51,6 +59,8 @@ Homepage: [`tongliu678.github.io`](https://tongliu678.github.io) · Email: `tong
 | **LMCache/LMCache** | [#7548](https://github.com/LMCache/LMCache/pull/7548) | Enforce read-lock protection in `MockL2Adapter.delete`, fix `FSL2Adapter` post-close coroutine leak, and add L2 lifecycle conformance suite |
 | **LMCache/LMCache** | [#7529](https://github.com/LMCache/LMCache/pull/7529) | Sweep expired pending SHM transfer records after L1 lease TTL |
 | **LMCache/LMCache** | [#7358](https://github.com/LMCache/LMCache/pull/7358) · [#7405](https://github.com/LMCache/LMCache/pull/7405) | Reclaim L1 staging on serde write-to-read failure; release unused lookup read locks before ending session |
+| **ai-dynamo/dynamo** | [#21198](https://github.com/ai-dynamo/dynamo/pull/21198) | `fix(multimodal):` release NIXL xfer handles and roll back failed send registration |
+| **ai-dynamo/nixl** | [#2973](https://github.com/ai-dynamo/nixl/pull/2973) | `[Store]` Add real-service e2e test for batch copy callback failure and retry |
 | **openenv/OpenEnv** | [#1867](https://github.com/openenv/OpenEnv/pull/1867) · [#1868](https://github.com/openenv/OpenEnv/pull/1868) · [#1871](https://github.com/openenv/OpenEnv/pull/1871) · [#1876](https://github.com/openenv/OpenEnv/pull/1876) | Multi-server Harbor rollout spreading, concurrent task lookup fix, capacity hints & MCP error details |
 | **leanprover-community/physlib** | [#2375](https://github.com/leanprover-community/physlib/pull/2375) · [#2376](https://github.com/leanprover-community/physlib/pull/2376) · [#2377](https://github.com/leanprover-community/physlib/pull/2377) | Unpolarized sums of polarized Stokes vectors, Jones vectors/matrices, and Fresnel scattering reciprocity |
 | **sgl-project/sglang** | [#55857](https://github.com/sgl-project/sglang/pull/55857) · [#56886](https://github.com/sgl-project/sglang/pull/56886) | HiCache `batch_exists_v2` restorable-prefix intersection & EIC RPC error handling |
