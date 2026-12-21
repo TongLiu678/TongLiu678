@@ -9,13 +9,13 @@ Homepage: [`tongliu678.github.io`](https://tongliu678.github.io) · Email: `tong
 
 ### Selected Highlights
 
-- **LLM Inference Systems & KV Offload**: **13 merged upstream PRs across 6 repositories** (`vLLM` ×5 including H200-reproduced preemption KV leakage [`#73405`](https://github.com/vllm-project/vllm/pull/73405), `LMCache` ×2, `NVIDIA NIXL` ×1, `Lean Physlib` ×2, `EwokOS` ×3), **2 `vLLM` design RFCs** ([`#74139`](https://github.com/vllm-project/vllm/issues/74139), [`#74140`](https://github.com/vllm-project/vllm/issues/74140)), **15+ confirmed code-review fixes**, and the open-source pure-CPU lifecycle conformance suite [`kv-lifecycle-conformance`](https://github.com/TongLiu678/kv-lifecycle-conformance) ([pure-CPU conformance deep dive](https://tongliu678.github.io/posts/pure-cpu-kv-offload-conformance/) · [5-engine survey](https://tongliu678.github.io/posts/kv-offload-lifecycle-bugs/)); built cross-node KV borrowing (`10.19×` TTFT over USB-C) and streaming INT8 PD disaggregation (`1.87×` throughput, `1.1 ms` tail wait).
+- **LLM Inference Systems & KV Offload**: **14 merged upstream PRs across 6 repositories** (`vLLM` ×5 including H200-reproduced preemption KV leakage [`#73405`](https://github.com/vllm-project/vllm/pull/73405), `LMCache` ×2, `NVIDIA NIXL` ×1, `Lean Physlib` ×3, `EwokOS` ×3), **2 `vLLM` design RFCs** ([`#74139`](https://github.com/vllm-project/vllm/issues/74139), [`#74140`](https://github.com/vllm-project/vllm/issues/74140)), **15+ confirmed code-review fixes**, and the open-source pure-CPU lifecycle conformance suite [`kv-lifecycle-conformance`](https://github.com/TongLiu678/kv-lifecycle-conformance) ([pure-CPU conformance deep dive](https://tongliu678.github.io/posts/pure-cpu-kv-offload-conformance/) · [5-engine survey](https://tongliu678.github.io/posts/kv-offload-lifecycle-bugs/)); built cross-node KV borrowing (`10.19×` TTFT over USB-C) and streaming INT8 PD disaggregation (`1.87×` throughput, `1.1 ms` tail wait).
 - **Verifiable Agent Sandboxes**: Built typed `OpenEnv` / `Harbor` task compilers and isolated execution harnesses with Lean 4 certificate replay (`12/12` forged-candidate rejection).
 - **Hardware & Formal Co-Design**: Formalized polarization & cone theorems in `physlib` ([`#2325`](https://github.com/leanprover-community/physlib/pull/2325), 26 lemmas merged; `mathlib4` [`#47228`](https://github.com/leanprover-community/mathlib4/pull/47228) open), Yosys + Z3 SMT safe envelopes (exhaustive proofs over $2^{140}$ inputs), and open-source GPU driver isolation fixes ([`ewokos.hardwares#41`](https://github.com/MisaZhu/ewokos.hardwares/pull/41) · [`#43`](https://github.com/MisaZhu/ewokos.hardwares/pull/43)).
 
 ---
 
-### Merged Upstream Contributions (6 Repositories · 13 PRs)
+### Merged Upstream Contributions (6 Repositories · 14 PRs)
 
 | Repository | PR | Summary |
 |---|---|---|
@@ -28,6 +28,7 @@ Homepage: [`tongliu678.github.io`](https://tongliu678.github.io) · Email: `tong
 | **LMCache/LMCache** | [#7235](https://github.com/LMCache/LMCache/pull/7235) | Skip locked keys during deletion in `NativeConnectorL2Adapter.delete` |
 | **ai-dynamo/nixl** | [#2919](https://github.com/ai-dynamo/nixl/pull/2919) | `[Store]` Add per-item copy callback failure test coverage for `upsert_many` (NVIDIA Dynamo NIXL) |
 | **leanprover-community/physlib** | [#2325](https://github.com/leanprover-community/physlib/pull/2325) | Formalize bundled `StokesVector` and polarization cone properties (26 lemmas) in Lean 4's international physics library |
+| **leanprover-community/physlib** | [#2375](https://github.com/leanprover-community/physlib/pull/2375) | Characterize unpolarized sums of fully polarized Stokes vectors in Lean 4 |
 | **leanprover-community/physlib** | [#2374](https://github.com/leanprover-community/physlib/pull/2374) | Remove 21 redundant imports across 18 files reported by the import linter |
 | **MisaZhu/ewokos.hardwares** | [#41](https://github.com/MisaZhu/ewokos.hardwares/pull/41) · [#43](https://github.com/MisaZhu/ewokos.hardwares/pull/43) | Harden `gpud` VA bounds, compute payload checks, SSBO snapshotting, and host test shims |
 | **MisaZhu/ewokos.projects** | [#21](https://github.com/MisaZhu/ewokos.projects/pull/21) | Add KUDA host M0 46-API conformance test suite |
@@ -56,13 +57,15 @@ Homepage: [`tongliu678.github.io`](https://tongliu678.github.io) · Email: `tong
 | **vllm-project/vllm** | [#74929](https://github.com/vllm-project/vllm/pull/74929) | `[Test][KV Offload]` Phase 1 CPU lifecycle conformance harness (`#74139`) |
 | **vllm-project/vllm** | [#74239](https://github.com/vllm-project/vllm/pull/74239) | `[Test][KV Offload]` Check shared reader pins and stale store reports across resets |
 | **vllm-project/vllm** | [#73298](https://github.com/vllm-project/vllm/pull/73298) | Flush pending P2P server store results on close and abort drain |
+| **vllm-project/vllm-project.github.io** | [#475](https://github.com/vllm-project/vllm-project.github.io/pull/475) | `[Blog]` Testing Async KV-Offload Lifecycles on Pure CPU |
+| **LMCache/LMCache** | [#7673](https://github.com/LMCache/LMCache/pull/7673) | Guard post-close delete and close idempotency in `NativeConnector` and `HFBucket` L2 adapters |
 | **LMCache/LMCache** | [#7548](https://github.com/LMCache/LMCache/pull/7548) | Enforce read-lock protection in `MockL2Adapter.delete`, fix `FSL2Adapter` post-close coroutine leak, and add L2 lifecycle conformance suite |
 | **LMCache/LMCache** | [#7529](https://github.com/LMCache/LMCache/pull/7529) | Sweep expired pending SHM transfer records after L1 lease TTL |
 | **LMCache/LMCache** | [#7358](https://github.com/LMCache/LMCache/pull/7358) · [#7405](https://github.com/LMCache/LMCache/pull/7405) | Reclaim L1 staging on serde write-to-read failure; release unused lookup read locks before ending session |
 | **ai-dynamo/dynamo** | [#21198](https://github.com/ai-dynamo/dynamo/pull/21198) | `fix(multimodal):` release NIXL xfer handles and roll back failed send registration |
 | **ai-dynamo/nixl** | [#2973](https://github.com/ai-dynamo/nixl/pull/2973) | `[Store]` Add real-service e2e test for batch copy callback failure and retry |
 | **openenv/OpenEnv** | [#1867](https://github.com/openenv/OpenEnv/pull/1867) · [#1868](https://github.com/openenv/OpenEnv/pull/1868) · [#1871](https://github.com/openenv/OpenEnv/pull/1871) · [#1876](https://github.com/openenv/OpenEnv/pull/1876) | Multi-server Harbor rollout spreading, concurrent task lookup fix, capacity hints & MCP error details |
-| **leanprover-community/physlib** | [#2375](https://github.com/leanprover-community/physlib/pull/2375) · [#2376](https://github.com/leanprover-community/physlib/pull/2376) · [#2377](https://github.com/leanprover-community/physlib/pull/2377) | Unpolarized sums of polarized Stokes vectors, Jones vectors/matrices, and Fresnel scattering reciprocity |
+| **leanprover-community/physlib** | [#2376](https://github.com/leanprover-community/physlib/pull/2376) · [#2377](https://github.com/leanprover-community/physlib/pull/2377) | Jones vectors/matrices and planar dielectric Fresnel equations |
 | **sgl-project/sglang** | [#55857](https://github.com/sgl-project/sglang/pull/55857) · [#56886](https://github.com/sgl-project/sglang/pull/56886) | HiCache `batch_exists_v2` restorable-prefix intersection & EIC RPC error handling |
 | **kvcache-ai/Mooncake** | [#6308](https://github.com/kvcache-ai/Mooncake/pull/6308) | Guard `MooncakeConnectorWorker` send lifecycle against missing `SendBlockMeta` & write lockups |
 | **leanprover-community/mathlib4** | [#47228](https://github.com/leanprover-community/mathlib4/pull/47228) | Push-through lemmas for `1 - A * B` in `LinearAlgebra/Matrix/SchurComplement` |
